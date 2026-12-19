@@ -1,0 +1,35 @@
+#pad{display:none}
+.touch body{touch-action:none;overscroll-behavior:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.touch #pad:not([hidden]){position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:block;pointer-events:none}
+#pad button,#stick{pointer-events:auto;touch-action:none}
+#pad button{font-size:14px;color:white;background:#092333e6;border:1px solid #ffffff70;min-height:44px;padding:8px 13px}
+#stick{position:absolute;bottom:18px;left:18px;width:112px;height:112px;border:2px solid #ffffff99;border-radius:50%;background:#0d273c66;display:grid;place-items:center}
+#stick span{width:46px;height:46px;background:#fef5d9db;border-radius:50%;box-shadow:0 2px 6px #0005}
+#actions,#tools,#garage{position:absolute;display:flex;align-items:center;gap:6px}
+#actions{bottom:22px;right:14px;flex-direction:column}
+#actions #action{background:#ffcd56;color:#112635;border-radius:50%;width:74px;height:74px;font-size:18px}
+#garage{bottom:152px;right:10px}
+#tools{bottom:10px;left:50%;transform:translateX(-50%)}
+.touch footer,.touch section{display:none}
+.touch header{top:calc(env(safe-area-inset-top) + 7px);left:calc(env(safe-area-inset-left) + 7px);padding:8px 12px;max-width:49vw;font-size:12px}
+.touch header b{font-size:9px}.touch header h2{font-size:16px}
+.touch aside{top:calc(env(safe-area-inset-top) + 7px);right:calc(env(safe-area-inset-right) + 7px);padding:4px}
+.touch #mini{width:min(35vw,23vh)}
+.touch #hint{font-size:12px;padding:5px 9px;bottom:22%;pointer-events:none}
+.touch #big{z-index:5;cursor:pointer}
+.touch #help,.touch #intro{overflow:auto;touch-action:pan-y;box-sizing:border-box}
+.touch #help div{padding:22px;line-height:1.45;font-size:15px}
+.touch #intro{padding:4vw max(5vw,env(safe-area-inset-left));font-size:14px}
+.touch #intro p{line-height:1.35;margin:10px 0}.touch #intro small{margin-top:10px;font-size:12px}
+.touch #intro h1{margin:10px 0;font-size:min(7vw,14vh)}
+.touch #subtitle{margin:8px 0}.touch #intro button{margin-top:10px}
+@media(orientation:portrait){
+.touch #intro{grid-template-columns:100%;align-content:center;text-align:center}
+.touch #intro>div:nth-child(2){grid-row:1}.touch #intro img{width:auto;max-width:95%;max-height:32vh}
+.touch #intro center{margin:8px 0 20px}.touch #intro h1{font-size:clamp(38px,10vw,68px)}
+.touch #intro p{margin:12px auto}.touch #intro h1 br{display:none}
+.touch #intro h1 br+span{margin-left:10px}
+#tools{bottom:166px}#garage{bottom:222px}
+.touch #hint{bottom:32%}
+}
+@media(max-height:450px){.touch #intro small,.touch #intro center{display:none}.touch #intro h1{font-size:11vh}.touch #help{display:block}.touch #help h1{font-size:22px}}
